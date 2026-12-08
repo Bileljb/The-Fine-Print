@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { OG_SIZE, renderOgImage } from "@/lib/og";
 import { site } from "@/lib/site";
 

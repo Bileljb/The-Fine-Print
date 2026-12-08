@@ -20,7 +20,6 @@ const host = new URL(site.url).host;
  * otherwise stop the image from being prerendered (and fail at request time).
  */
 async function imageDataUri(publicPath: string, width: number, height: number): Promise<string> {
-  "use cache";
   const png = await sharp(path.join(process.cwd(), "public", publicPath))
     .resize(width, height, { fit: "cover" })
     .png()

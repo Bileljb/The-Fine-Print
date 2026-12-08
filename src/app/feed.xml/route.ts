@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { buildRss } from "@/lib/feeds";
 import { indexableArticles } from "@/lib/indexing";
 

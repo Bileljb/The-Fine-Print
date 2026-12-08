@@ -28,6 +28,8 @@ type SeoInput = {
   noindex?: boolean;
   /** The route has its own opengraph-image file; don't set the default (it would override the file). */
   hasOwnImage?: boolean;
+  /** Explicit share image (e.g. an article's hero), used instead of the default. */
+  image?: { url: string; alt: string };
   article?: {
     publishedTime: string;
     modifiedTime: string;
@@ -43,8 +45,9 @@ type SeoInput = {
  * layouts and pages, so every page builds the whole set here.
  * Share images come from the opengraph-image files, which take priority.
  */
-export function buildMetadata({ title, description, path, noindex, hasOwnImage, article }: SeoInput): Metadata {
-  const ownImage = hasOwnImage ?? Boolean(article);
+export function buildMetadata({ title, description, path, noindex, hasOwnImage, image, article }: SeoInput): Metadata {
+  const ownImage = hasOwnImage ?? false;
+  const shareImage = image ? { url: image.url, width: 1200, height: 630, alt: image.alt } : DEFAULT_OG_IMAGE;
   const plainTitle = typeof title === "string" ? title : title.absolute;
   return {
     title,
@@ -58,7 +61,7 @@ export function buildMetadata({ title, description, path, noindex, hasOwnImage, 
       description,
       // Default share image, unless the route has its own opengraph-image file.
       // (Explicit images here would replace that file-based image, despite the docs.)
-      ...(ownImage ? {} : { images: [DEFAULT_OG_IMAGE] }),
+      ...(ownImage ? {} : { images: [shareImage] }),
       ...(article
         ? {
             type: "article",
@@ -74,7 +77,7 @@ export function buildMetadata({ title, description, path, noindex, hasOwnImage, 
       card: "summary_large_image",
       title: plainTitle,
       description,
-      ...(ownImage ? {} : { images: [DEFAULT_OG_IMAGE.url] }),
+      ...(ownImage ? {} : { images: [shareImage.url] }),
     },
     robots: noindex ? { index: false, follow: true } : undefined,
   };

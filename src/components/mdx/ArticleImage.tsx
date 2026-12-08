@@ -7,7 +7,6 @@ import sharp from "sharp";
  * "use cache": sharp's async I/O is uncached I/O under Cache Components.
  */
 async function imageSize(publicPath: string): Promise<{ width: number; height: number }> {
-  "use cache";
   const { width = 1200, height = 630 } = await sharp(path.join(process.cwd(), "public", publicPath)).metadata();
   return { width, height };
 }

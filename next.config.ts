@@ -4,9 +4,13 @@ import createMDX from "@next/mdx";
 import { loadLinkPatterns } from "./src/lib/glossary-patterns";
 import { loadRedirects } from "./src/lib/redirects";
 
+// Redirects are served by Cloudflare (out/_redirects, written after the build).
+// Loading them here still validates content/redirects.json on every build.
+loadRedirects();
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -15,16 +19,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Published slugs never change; when one must, add a 301/308 to content/redirects.json (validated).
-  async redirects() {
-    return loadRedirects();
-  },
-  // Article share images render on first request and read the hero from public/, which isn't
-  // part of a server function's files unless traced explicitly.
-  outputFileTracingIncludes: {
-    "/articles/[slug]/opengraph-image/[__metadata_id__]": ["./public/images/articles/**/*"],
-  },
   images: {
+    unoptimized: true,
     // Lite YouTube facade thumbnails.
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },

@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import { buildLlmsTxt } from "@/lib/feeds";
 import { indexableArticles, indexableTopics } from "@/lib/indexing";
 import { tools } from "@/lib/tools";

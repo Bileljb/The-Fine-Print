@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { pageCount, pageHref } from "@/lib/pagination";
 import { getAllArticles } from "@/lib/content/articles";

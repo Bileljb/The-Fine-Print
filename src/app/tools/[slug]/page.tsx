@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: page.seoTitle },
     description: page.description,
     path: `/tools/${tool.id}`,
-    hasOwnImage: true,
   });
 }
 
