@@ -1,0 +1,26 @@
+{
+  "id": "savings-yield",
+  "seoTitle": "Savings Yield Calculator: Your Rate vs High-Yield",
+  "description": "Free savings calculator: compare your bank's rate with a high-yield savings rate and see how much more you'd earn after 1, 5 and 10 years. Numbers stay private.",
+  "intro": "A small difference in interest rate turns into real money over a few years. Enter what you have saved, what you add each month and two rates to see what your current account is costing you.",
+  "howTo": [
+    "Enter how much you have in savings, and what you add each month (optional).",
+    "Enter your account's APY. It's in your bank's app or on your statement.",
+    "Enter a high-yield rate to compare, from an FDIC-insured bank you'd consider.",
+    "Read the difference after 1, 5 and 10 years."
+  ],
+  "faq": [
+    {
+      "q": "What's the difference between APY and APR?",
+      "a": "APY (annual percentage yield) includes interest earned on your interest over a year. APR doesn't. For savings, compare APYs."
+    },
+    {
+      "q": "Will these rates stay the same?",
+      "a": "Probably not. Savings rates are variable and can change at any time, so treat the results as an estimate of the gap, not a promise."
+    },
+    {
+      "q": "Is my money safe in an online bank?",
+      "a": "If the bank is FDIC-insured, deposits are covered up to $250,000 per depositor, per bank, per ownership category."
+    }
+  ]
+}

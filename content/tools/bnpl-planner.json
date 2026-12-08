@@ -1,0 +1,26 @@
+{
+  "id": "bnpl-planner",
+  "seoTitle": "BNPL Payment Planner: See Every Pay-in-4 Payment",
+  "description": "Free buy now, pay later planner: add your pay-in-4 plans to see every upcoming payment on one calendar, what you still owe, and the days payments stack up.",
+  "intro": "One pay-in-4 plan is easy to track. Three or four at once are not: payments land on the same days and add up faster than they feel. Add your plans to see every payment in one place.",
+  "howTo": [
+    "Add each plan: the store or item, the purchase total and the purchase date.",
+    "See what you still owe and your biggest payment day.",
+    "Check the calendar for days when several payments land at once.",
+    "Make sure your account can cover each payment before its due date."
+  ],
+  "faq": [
+    {
+      "q": "Do all buy now, pay later plans work this way?",
+      "a": "This planner models the common pay-in-4 plan: four equal payments, two weeks apart, the first at checkout. Longer plans, or plans that charge interest, work differently. Check your plan's terms."
+    },
+    {
+      "q": "What happens if a payment fails?",
+      "a": "It depends on the company and your state. Some charge late fees, and some may stop you from using the service. Your plan's terms explain the rules."
+    },
+    {
+      "q": "Is my information stored?",
+      "a": "No. Everything runs in your browser. If you copy a share link, the plans are in the link itself, so share it carefully."
+    }
+  ]
+}

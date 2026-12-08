@@ -1,0 +1,5 @@
+.next
+node_modules
+package-lock.json
+FINE_PRINT_WEBSITE_SPEC.md
+content/**/*.mdx

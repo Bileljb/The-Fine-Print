@@ -1,0 +1,26 @@
+{
+  "id": "credit-card-payoff",
+  "seoTitle": "Credit Card Payoff Calculator: Minimum vs Fixed",
+  "description": "Free credit card payoff calculator: see how long minimum payments take, how much interest they cost, and what a fixed monthly payment saves you. No sign-up.",
+  "intro": "Card companies set the minimum payment so the balance shrinks slowly, which keeps interest coming in for years. Enter your balance, APR and what you can afford each month to see the difference in time and money.",
+  "howTo": [
+    "Enter your card balance and the purchase APR from your statement.",
+    "Enter a monthly payment you can realistically make.",
+    "Compare minimum payments with your fixed payment: time to pay off, interest, and the balance over time.",
+    "If the payment doesn't cover the monthly interest, you'll see a warning. Raise it until the balance goes down."
+  ],
+  "faq": [
+    {
+      "q": "Why does paying the minimum take so long?",
+      "a": "The minimum is mostly interest plus a small slice of the balance, so each payment barely reduces what you owe. As the balance shrinks, the minimum shrinks too, which stretches the payoff out even further."
+    },
+    {
+      "q": "Is my card's minimum payment the same as the one used here?",
+      "a": "Maybe not. We use a common rule (1% of the balance plus that month's interest, at least $35). Your statement shows your card's exact rule and minimum payment."
+    },
+    {
+      "q": "Does this include new purchases or fees?",
+      "a": "No. It assumes you stop using the card and your APR stays the same. New purchases, fees or a penalty APR would make payoff take longer."
+    }
+  ]
+}

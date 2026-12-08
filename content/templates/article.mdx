@@ -1,0 +1,72 @@
+---
+# ARTICLE TEMPLATE. Copy this file to content/articles/<slug>.mdx, fill in every field,
+# and delete these comment lines. `npm run build` tells you exactly what's missing or wrong.
+
+title: "How X Makes Money From You"
+seoTitle: "How X Makes Money From You (Explained)"   # max 60 characters
+description: "One or two sentences for Google search results: what the reader will learn and why it matters to their own money. It must be 140–160 characters."
+# subtitle: "Optional line under the title. Defaults to the description."
+slug: "how-x-makes-money"            # lowercase-with-hyphens, must match the file name, never change once published
+topic: "banking"                     # banking | credit-cards | debt | subscriptions | saving | spending-psychology
+tags: ["tag-one", "tag-two"]
+keyword: "how x makes money"               # the one search phrase this article targets. Use it in the title or
+                                     # seoTitle, description, slug, first paragraph and one H2 (the build warns if not)
+# secondaryKeywords: ["related question people ask"]   # optional
+author: "bilel"
+reviewedBy: null
+publishedAt: "2026-12-10"            # YYYY-MM-DD, the day the video goes live
+updatedAt: "2026-12-10"              # change when you edit facts (and log it in content/corrections.json)
+factCheckedAt: "2026-12-10"          # the day you last checked every number against its source
+youtubeId: "xxxxxxxxxxx"             # 11 characters after watch?v= (or null until the video is live)
+videoDuration: "PT8M1S"              # ISO 8601: PT8M1S = 8 min 1 s (null if no video)
+heroImage: "/images/articles/how-x-makes-money/hero.webp"   # 1200×630 doodle in public/images/articles/<slug>/
+heroAlt: "Describe the doodle for someone who can't see it"
+keyTakeaways:                        # 3–5 bullets, each with its number and source where relevant
+  - "First takeaway, with the key number (Source, Year)."
+  - "Second takeaway."
+  - "Third takeaway."
+tool: null                           # or: credit-card-payoff | savings-yield | subscription-audit | bnpl-planner
+faq:                                 # optional; also shown as an FAQ to Google
+  - q: "A question people ask about this?"
+    a: "A short, sourced answer."
+sources:                             # numbered 1, 2, 3… in this order; cite with <Footnote n={1} />
+  - label: "Organization – Exact page or report title"
+    url: "https://www.example.gov/exact-page"
+    year: 2026
+  - label: "Second source"
+    url: "https://www.example.org/report"
+    year: 2025
+---
+
+Hook from the video in two or three short sentences. Use the target keyword naturally here, and say what the reader
+will learn.
+
+## First section heading
+
+Plain-English explanation. Every number gets a source.<Footnote n={1} /> Put the key idea in a
+<Mark>highlighter</Mark>.
+
+<Stat value="$X" label="What this number is, in plain words" source="Source name" tone="cost" />
+
+## Our math
+
+The numbers below are an **example**, not current rates.
+
+<MathBreakdown title="What the calculation shows" result="$X" resultLabel="Result">
+  <Step label="Step one">$1,000 × 2% = $20</Step>
+  <Step label="Step two">$20 × 12 = $240</Step>
+</MathBreakdown>
+
+<Compare think="What people assume." pay="What it actually costs them." />
+
+<Callout type="warning">The trap to watch out for.</Callout>
+
+## How to beat it
+
+1. First action.
+2. Second action.
+3. Third action.
+
+<Tool id="savings-yield" />
+
+<Callout type="tip">The one thing to do today.</Callout>

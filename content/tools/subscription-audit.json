@@ -1,0 +1,26 @@
+{
+  "id": "subscription-audit",
+  "seoTitle": "Subscription Audit Tool: What Do Subscriptions Cost?",
+  "description": "Free subscription audit tool: list your subscriptions to see what they cost per month and per year, and the savings from cancelling what you no longer want.",
+  "intro": "Subscriptions are designed to be easy to forget, and small monthly charges add up. List what you pay for, ask yourself one question about each, and see how much you'd save.",
+  "howTo": [
+    "Check your bank and card statements for recurring charges.",
+    "Add each subscription with its price and how often it's billed.",
+    "For each one, answer honestly: would you sign up for this today?",
+    "See your monthly and yearly total, and the savings from cancelling the rest."
+  ],
+  "faq": [
+    {
+      "q": "Is my list saved anywhere?",
+      "a": "Only if you tick \"Remember my list on this device\", and then only in your own browser. Nothing is ever sent to us."
+    },
+    {
+      "q": "How do I find subscriptions I've forgotten about?",
+      "a": "Look through the last two or three months of bank and card statements for charges that repeat, and check the subscriptions section of your phone's app store account."
+    },
+    {
+      "q": "Can I share my audit?",
+      "a": "Yes. \"Copy link to these numbers\" creates a link that rebuilds your list. Anyone with the link can see the names and prices, so share it carefully."
+    }
+  ]
+}

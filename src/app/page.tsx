@@ -1,69 +1,129 @@
-import Image from "next/image";
+import { BookOpen, Calculator, CreditCard, FileSearch, HandCoins, Landmark, PlayCircle, Repeat } from "lucide-react";
+import Link from "next/link";
+import { ArticleGrid, toSummary } from "@/components/article/ArticleCard";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Mark } from "@/components/ui/Mark";
+import { getAllArticles } from "@/lib/content/articles";
+import { site } from "@/lib/site";
+import { buildMetadata, HOME_DESCRIPTION } from "@/lib/seo";
+import { getTopic, type TopicSlug } from "@/lib/topics";
 
-export default function Home() {
+export const metadata = buildMetadata({
+  title: { absolute: `${site.name}: How Money Really Works` },
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
+
+const promises = [
+  {
+    icon: <FileSearch aria-hidden className="size-7" />,
+    title: "Every source, linked",
+    body: "Each claim points to its primary source, with the year, so you can check it yourself.",
+  },
+  {
+    icon: <BookOpen aria-hidden className="size-7" />,
+    title: "Our math, shown",
+    body: "We work the numbers step by step. No black boxes, no “trust us”.",
+  },
+  {
+    icon: <Calculator aria-hidden className="size-7" />,
+    title: "A tool for your numbers",
+    body: "Free calculators that run in your browser. Your numbers never leave your device.",
+  },
+  {
+    icon: <PlayCircle aria-hidden className="size-7" />,
+    title: "The video, plus the details",
+    body: "Watch the doodle explainer, or read the summary if you prefer.",
+  },
+];
+
+// Topic hubs are built in Phase 4; links are already in their final shape.
+const featuredTopics: { slug: TopicSlug; icon: React.ReactNode }[] = [
+  { slug: "banking", icon: <Landmark aria-hidden className="size-6" /> },
+  { slug: "credit-cards", icon: <CreditCard aria-hidden className="size-6" /> },
+  { slug: "debt", icon: <HandCoins aria-hidden className="size-6" /> },
+  { slug: "subscriptions", icon: <Repeat aria-hidden className="size-6" /> },
+];
+
+export default function HomePage() {
+  const latest = getAllArticles().slice(0, 3).map(toSummary);
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <section className="border-b border-border">
+        <Container className="py-16 sm:py-24">
+          <p className="font-hand text-2xl text-navy">{site.tagline}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl leading-tight font-extrabold tracking-tight text-ink sm:text-6xl">
+            We read the <Mark>fine print</Mark> so you don&apos;t have to.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">
+            Banks, card companies, apps and stores all have a way of making money from you. We draw it out, show the
+            math, and tell you how to keep more of yours.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/articles">Read the articles</Button>
+            <Button href="/tools" variant="secondary">
+              Try the calculators
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="promise-heading" className="py-16">
+        <Container>
+          <h2 id="promise-heading" className="text-3xl font-bold text-ink">
+            Every video comes with a <Mark>companion article</Mark>
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {promises.map((p) => (
+              <li key={p.title}>
+                <Card title={p.title} icon={p.icon} className="h-full">
+                  {p.body}
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {latest.length > 0 && (
+        <section aria-labelledby="latest-heading" className="border-t border-border bg-surface py-16">
+          <Container>
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 id="latest-heading" className="text-3xl font-bold text-ink">
+                Latest articles
+              </h2>
+              <Link href="/articles" className="font-semibold">
+                See all articles
+              </Link>
+            </div>
+            <div className="mt-8">
+              <ArticleGrid articles={latest} headingLevel="h3" />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section aria-labelledby="topics-heading" className="border-t border-border py-16">
+        <Container>
+          <h2 id="topics-heading" className="text-3xl font-bold text-ink">
+            Pick a topic
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredTopics.map(({ slug, icon }) => {
+              const t = getTopic(slug);
+              return (
+                <li key={slug}>
+                  <Card title={t.title} href={`/topics/${slug}`} icon={icon} className="h-full">
+                    {t.blurb}
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+    </>
   );
 }

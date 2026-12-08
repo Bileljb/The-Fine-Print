@@ -1,26 +1,205 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Design tokens: "Trust on Paper" (spec §1.1)
+   Contrast of every text/background pair is verified by
+   scripts/check-contrast.mjs (npm run check:contrast).
+   --------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf8f3;
+  --surface: #ffffff;
+  --ink: #1a1f2b;
+  --navy: #16324f;
+  --navy-700: #0f2439;
+  --highlight: #ffe066; /* backgrounds only, never a text color */
+  --money: #1f7a4c;
+  --alert: #c0392b;
+  --muted: #5b6170;
+  --border: #e6e1d6;
+  --sky: #e8f1fa;
+
+  --radius: 12px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-navy-700: var(--navy-700);
+  --color-highlight: var(--highlight);
+  --color-money: var(--money);
+  --color-alert: var(--alert);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-sky: var(--sky);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-patrick-hand), "Comic Sans MS", cursive;
+
+  --radius-card: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+/* Base styles live in a layer so Tailwind utilities can override them. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* keeps anchored headings clear of the sticky header */
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px mobile */
+    line-height: 1.65;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem; /* 18px desktop */
+    }
+  }
+
+  a {
+    color: var(--navy);
+    text-decoration-line: underline; /* Tailwind's reset removes it; links in text need more than color */
+    text-underline-offset: 0.18em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* On dark (navy) surfaces the focus ring switches to highlighter yellow. */
+  .on-dark :focus-visible {
+    outline-color: var(--highlight);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlighter: a slightly skewed yellow stroke behind the text that
+   survives line wraps (box-decoration-break: clone). */
+@utility mark {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.05em,
+    var(--highlight) 0.2em,
+    var(--highlight) calc(100% - 0.2em),
+    transparent calc(100% - 0.05em)
+  );
+  background-color: transparent; /* drop the browser's default <mark> yellow */
+  background-size: 100% 78%;
+  background-position: 0 62%;
+  background-repeat: no-repeat;
+  /* Equal padding and negative margin: the stroke overhangs the word without changing spacing. */
+  padding: 0 0.25em;
+  margin: 0 -0.25em;
+  border-radius: 0.2em 0.5em 0.3em 0.6em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Article body (MDX). Only direct children are styled, so embedded
+   components (Stat, Callout, MathBreakdown...) keep their own look.
+   --------------------------------------------------------------- */
+@layer components {
+  .article-body > * + * {
+    margin-top: 1.1em;
+  }
+  .article-body > h2 {
+    margin-top: 2.2em;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .article-body > h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .article-body > h2 + *,
+  .article-body > h3 + * {
+    margin-top: 0.6em;
+  }
+  .article-body > :is(h2, h3) {
+    scroll-margin-top: 6rem;
+  }
+  .article-body > ul,
+  .article-body > ol {
+    padding-left: 1.4em;
+  }
+  .article-body > ul {
+    list-style: disc;
+  }
+  .article-body > ol {
+    list-style: decimal;
+  }
+  .article-body li + li {
+    margin-top: 0.4em;
+  }
+  .article-body li::marker {
+    color: var(--navy);
+  }
+  .article-body strong {
+    font-weight: 700;
+  }
+  .article-body > blockquote {
+    border-left: 4px solid var(--highlight);
+    padding-left: 1em;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .article-body > hr {
+    border-color: var(--border);
+    margin: 2.5em 0;
+  }
+  .article-body code {
+    background: var(--sky);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+  }
+  .article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    font-variant-numeric: tabular-nums;
+  }
+  .article-body th,
+  .article-body td {
+    padding: 0.6em 0.9em;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-body th {
+    background: var(--paper);
+    font-weight: 700;
+  }
+  .article-body tr:last-child td {
+    border-bottom: 0;
+  }
 }
