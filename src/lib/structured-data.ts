@@ -71,8 +71,8 @@ export function articleLd(article: Article, author: Author): WithContext<Article
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    // The share image is generated at /opengraph-image/og (see app/articles/[slug]/opengraph-image.tsx).
-    image: [absoluteUrl(article.heroImage), `${url}/opengraph-image/og`],
+    // The hero image doubles as the share image (static export can't prerender per-article OG routes).
+    image: [absoluteUrl(article.heroImage)],
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     author: personNode(author),
