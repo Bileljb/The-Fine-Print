@@ -9,7 +9,7 @@ export const site = {
   // TODO(owner): replace with the real domain once purchased.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // TODO(owner): replace with the real channel URL.
-  youtubeUrl: "https://www.youtube.com/@TODO",
+  youtubeUrl: "https://www.youtube.com/@TheFinePrintDrawnn",
   // TODO(owner): replace with a real inbox on the site's domain.
   contactEmail: "hello@example.com",
   disclaimer:
